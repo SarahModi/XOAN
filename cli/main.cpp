@@ -216,9 +216,11 @@ int main(int argc, char* argv[]) {
         }
 
         // Strip surrounding quotes if user dragged-and-dropped a file path into terminal
-        if (csv_path.size() >= 2 && csv_path.front() == '"' && csv_path.back() == '"') {
-            csv_path = csv_path.substr(1, csv_path.size() - 2);
-        }
+        if (csv_path.size() >= 2 &&
+    ((csv_path.front() == '"' && csv_path.back() == '"') ||
+     (csv_path.front() == '\'' && csv_path.back() == '\''))) {
+    csv_path = csv_path.substr(1, csv_path.size() - 2);
+}
 
         std::cout << "\n[Optional] Enter a known breached password to flag (input hidden, or press Enter to skip): ";
         std::string breached_hint = read_secret_line();
