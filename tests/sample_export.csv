@@ -1,0 +1,16 @@
+name,url,username,password
+Gmail,https://mail.google.com/mail/u/0/,alex.mercer@gmail.com,Horizon@1985
+Google Account,https://accounts.google.com/signin,alex.mercer@gmail.com,Horizon@1986
+HDFC NetBanking,https://netbanking.hdfcbank.com/netbanking/,alex_m85,Horizon@1987
+Zerodha Kite,https://kite.zerodha.com/,AM8501,ABCPM1234F
+Income Tax Portal,https://eportal.incometax.gov.in/iec/foservices/,ABCPM1234F,Horizon@1989
+Amazon India,https://www.amazon.in/ap/signin,alex.mercer@gmail.com,ABCPM1234F
+Flipkart,https://www.flipkart.com/account/login,alex.mercer@gmail.com,Horizon@1991
+LinkedIn,https://www.linkedin.com/login,alex.mercer@gmail.com,Horizon@1988
+HDFC Credit Cards,https://portal.hdfcbank.com/cards,alex_m85,ABCPM1234F
+Zomato,https://www.zomato.com/login,alex.mercer@gmail.com,ABCPM1234F
+,https://old-forum.example.org/login.php,amercer85,Horizon@1992
+Swiggy,android://com.application.zomato@hash12345==/,alex.mercer@gmail.com,ABCPM1234F
+IRCTC,https://www.irctc.co.in/nget/train-search,alex_irctc,ABCPM1234F
+Router Admin,http://192.168.1.1/login.html,admin,ABCPM1234F
+Medium,https://medium.com/m/signin,alex.mercer@gmail.com,password@123
