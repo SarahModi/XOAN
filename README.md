@@ -14,4 +14,4 @@ XOAN solves **brownfield credential compromise**: helping everyday users with hu
 
 ```bash
 g++ -std=c++17 -O2 -Wall -Wextra cli/main.cpp -lbcrypt -luser32 -o xoan.exe
-./xoan.exe tests/sample_export.csv
+./xoan.exe <file-location>/<file-name>.csv
