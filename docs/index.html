@@ -1,358 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="XOAN is an offline, zero-upload browser tool that finds reused and tweaked passwords in your exported CSV, ranks what matters first, and generates strong replacements locally.">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none';">
-    <title>XOAN — Forget your passwords.</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="XOAN is an offline, zero-upload browser tool that finds reused and tweaked passwords in your exported CSV, ranks what matters first, and generates strong replacements locally.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none';">
+<title>XOAN</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
-    <nav class="site-nav" aria-label="Primary">
-        <div class="container nav-inner">
-            <a class="nav-brand" href="#top">XOAN</a>
-            <div class="nav-links">
-                <a class="nav-link-desktop" href="#why">Why</a>
-                <a class="nav-link-desktop" href="#how">How it works</a>
-                <a class="nav-link-desktop" href="#features">Under the hood</a>
-                <a class="nav-link-desktop" href="#faq">FAQ</a>
-                <a class="nav-cta" href="#workspace">Try it</a>
-            </div>
+<nav class="site-nav" aria-label="Primary">
+  <div class="container nav-inner">
+    <a class="nav-brand" href="#top" aria-label="XOAN home">
+    <img src="xoan-handwritten.svg" alt="XOAN">
+</a>
+    <div class="nav-links">
+      <a class="nav-link-desktop" href="#why">Why</a>
+      <a class="nav-link-desktop" href="#how">How it works</a>
+      <a class="nav-link-desktop" href="#features">Under the hood</a>
+      <a class="nav-link-desktop" href="#faq">FAQ</a>
+      <a class="nav-cta" href="#workspace">Try it</a>
+    </div>
+  </div>
+</nav>
+<main>
+<header class="hero">
+  <div class="container">
+    <h1>You Are Allowed To<br><span>Forget Your Passwords.</span></h1>
+    <div class="specimen" role="img" aria-label="Three passwords sharing the same word, Sunset">
+      <p><b>Sunset</b><i>@2019!</i></p>
+      <p><b>Sunset</b><i>,2021!</i></p>
+      <p><b>Sunset</b><i>!99</i></p>
+    </div>
+    <div class="hero-foot">
+      <p class="hero-sub">Drop in your browser's exported password CSV. XOAN spots exact copies and lazy variations, sorts the biggest risks first, and generates strong replacements—without sending a single byte off your device.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#workspace">Try it now</a>
+        <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
+      </div>
+    </div>
+    <p class="launch-badge">Released New Year's Eve, 31 December 2026</p>
+  </div>
+</header>
+
+<section class="proof-strip" aria-label="Key guarantees">
+  <div class="container proof-grid">
+    <p><strong>0 bytes</strong><span>uploaded anywhere</span></p>
+    <p><strong>connect-src 'none'</strong><span>enforced by CSP</span></p>
+    <p><strong>No storage</strong><span>no cookies or localStorage</span></p>
+    <p><strong>MIT open source</strong><span>Web + C++17 CLI v1.0.0</span></p>
+  </div>
+</section>
+
+<section id="why" class="section">
+  <div class="container split">
+    <h2>Most password advice skips the messy part.</h2>
+    <div class="prose">
+      <p>If you ever open your browser's saved passwords, you rarely see one clean mistake. You see years of habit: <code>Sunset@2019!</code> on a bank account, <code>Sunset,2021!</code> on an old feed, and <code>Sunset!99</code> on a random store you barely remember making.</p>
+      <p>Cloud password managers want you to create another account, trust another server, and move everything before they even help you clean up what is already exposed. Built-in browser warnings flag weak logins, yet miss slightly tweaked families and leave you staring at a flat list with no clue where to start.</p>
+      <blockquote>XOAN is built for the 10-minute cleanup right before 2027—no account, no cloud sync, no setup. Just clear out the old reused passwords tonight instead of dragging them into another year.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section">
+  <div class="container">
+    <h2>Three steps. Under ten seconds to understand.</h2>
+    <ol class="steps">
+      <li><h3>Load a CSV—or the demo</h3><p>Export passwords from Chrome, Edge, Brave, or Firefox, or click once to run the built-in 11-account synthetic file. Everything parses straight inside browser memory.</p></li>
+      <li><h3>Spot copies and tweaks</h3><p>XOAN collapses duplicates, resolves root domains (including <code>.co.in</code> and <code>.co.uk</code>), and clusters exact matches alongside trailing-digit or symbol variations.</p></li>
+      <li><h3>Fix the blast radius first</h3><p>Accounts sort Critical, High, then Low by shared count, paired with direct security links where available and fresh CSPRNG passwords or 3-word passphrases ready to copy.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="workspace" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Run XOAN right here.</h2>
+      <p>Nothing to install and no CSV required to test it—hit <strong>Load demo CSV</strong> to run 11 synthetic accounts, or upload your own export.</p>
+    </div>
+    <div class="app-window">
+      <div class="window-chrome"><span>XOAN local triage</span><span class="window-status">Offline, in memory</span></div>
+      <div class="window-body">
+        <div id="controls" aria-label="XOAN controls">
+          <button id="demo-btn" type="button" class="btn btn-primary">Load demo CSV</button>
+          <div class="control-field">
+            <label class="control-label" for="csv-input">Or upload browser CSV</label>
+            <input id="csv-input" type="file" accept=".csv,text/csv">
+          </div>
+          <div class="control-field">
+            <label class="control-label" for="breach-input">Optional leaked password</label>
+            <input id="breach-input" type="password" placeholder="Checked locally, wiped on run" autocomplete="off" spellcheck="false">
+          </div>
+          <button id="clear-btn" type="button" class="btn btn-ghost">Clear session</button>
         </div>
-    </nav>
-
-    <main>
-        <!-- Hero -->
-        <header class="hero">
-            <div class="container hero-inner">
-                <p class="launch-badge">
-                    <span class="badge-dot" aria-hidden="true"></span>
-                    New Year's Eve Launch · Dec 31, 2026
-                </p>
-                <h1>Forget your passwords.<br>Fix the reused ones tonight.</h1>
-                <p class="hero-sub">
-                    Drop in your browser's exported password CSV. XOAN spots exact copies and lazy variations, sorts the biggest risks first, and generates strong replacements—without sending a single byte off your device.
-                </p>
-                <div class="hero-actions">
-                    <a class="btn btn-primary btn-lg" href="#workspace">Try it now</a>
-                    <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
-                </div>
-            </div>
-        </header>
-
-        <!-- Proof Strip -->
-        <section class="proof-strip" aria-label="Key guarantees">
-            <div class="container proof-grid">
-                <div class="proof-item">
-                    <strong>0 bytes</strong>
-                    <span>uploaded anywhere</span>
-                </div>
-                <div class="proof-item">
-                    <strong>connect-src 'none'</strong>
-                    <span>enforced by CSP</span>
-                </div>
-                <div class="proof-item">
-                    <strong>No storage</strong>
-                    <span>no cookies or localStorage</span>
-                </div>
-                <div class="proof-item">
-                    <strong>MIT open source</strong>
-                    <span>Web + C++17 CLI v1.0.0</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Story & Why -->
-        <section id="why" class="section">
-            <div class="container story-grid">
-                <div class="story-heading">
-                    <p class="section-kicker">The Story</p>
-                    <h2>Most password advice skips the messy part.</h2>
-                </div>
-                <div class="story-body">
-                    <p>
-                        If you ever open your browser's saved passwords, you rarely see one clean mistake. You see years of habit: <code>Sunset@2019!</code> on a bank account, <code>Sunset,2021!</code> on an old feed, and <code>Sunset!99</code> on a random store you barely remember making.
-                    </p>
-                    <p>
-                        Cloud password managers want you to create another account, trust another server, and move everything before they even help you clean up what is already exposed. Built-in browser warnings flag weak logins, yet miss slightly tweaked families and leave you staring at a flat list with no clue where to start.
-                    </p>
-                    <blockquote class="story-callout">
-                        XOAN is built for the 10-minute cleanup right before 2027—no account, no cloud sync, no setup. Just clear out the old reused passwords tonight instead of dragging them into another year.
-                    </blockquote>
-                </div>
-            </div>
-        </section>
-
-        <!-- How It Works -->
-        <section id="how" class="section section-tinted">
-            <div class="container">
-                <div class="section-head">
-                    <p class="section-kicker">How It Works</p>
-                    <h2>Three steps. Under ten seconds to understand.</h2>
-                </div>
-
-                <div class="steps-grid">
-                    <article class="step-card">
-                        <div class="step-visual" aria-hidden="true">
-                            <div class="mini-rows">
-                                <div class="mini-row"><span>name,url,username,password</span></div>
-                                <div class="mini-row"><span>northbank.co.in</span><span class="mini-chip">CSV</span></div>
-                                <div class="mini-row"><span>my.loopfeed.net</span><span class="mini-chip">RFC-4180</span></div>
-                            </div>
-                        </div>
-                        <p class="step-num">01</p>
-                        <h3>Load a CSV—or the demo</h3>
-                        <p>
-                            Export passwords from Chrome, Edge, Brave, or Firefox, or click once to run the built-in 11-account synthetic file. Everything parses straight inside browser memory.
-                        </p>
-                    </article>
-
-                    <article class="step-card">
-                        <div class="step-visual" aria-hidden="true">
-                            <div class="mini-cluster">
-                                <span class="mini-pill">Sunset@2019!</span>
-                                <span class="mini-pill">Sunset,2021!</span>
-                                <span class="mini-pill">Sunset!99</span>
-                                <div class="mini-cluster-foot">Base stem: <code>sunset</code> · 6 accounts</div>
-                            </div>
-                        </div>
-                        <p class="step-num">02</p>
-                        <h3>Spot copies and tweaks</h3>
-                        <p>
-                            XOAN collapses duplicates, resolves root domains (including <code>.co.in</code> and <code>.co.uk</code>), and clusters exact matches alongside trailing-digit or symbol variations.
-                        </p>
-                    </article>
-
-                    <article class="step-card">
-                        <div class="step-visual" aria-hidden="true">
-                            <div class="mini-stack">
-                                <div class="mini-tier mini-tier-crit">
-                                    <span>northbank.co.in</span>
-                                    <strong>Critical · 20 ch</strong>
-                                </div>
-                                <div class="mini-tier mini-tier-high">
-                                    <span>example-mail</span>
-                                    <strong>High · 18 ch</strong>
-                                </div>
-                                <div class="mini-tier mini-tier-low">
-                                    <span>loopfeed.net</span>
-                                    <strong>Low · 18 ch</strong>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="step-num">03</p>
-                        <h3>Fix the blast radius first</h3>
-                        <p>
-                            Accounts sort Critical → High → Low by shared count, paired with direct security links where available and fresh CSPRNG passwords or 3-word passphrases ready to copy.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Tool Showcase -->
-        <section id="workspace" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <p class="section-kicker">Interactive Workspace</p>
-                    <h2>Run XOAN right here.</h2>
-                    <p class="section-sub">
-                        Nothing to install and no CSV required to test it—hit <strong>Load demo CSV</strong> to run 11 synthetic accounts, or upload your own export.
-                    </p>
-                </div>
-
-                <div class="app-window">
-                    <div class="window-chrome">
-                        <div class="window-dots" aria-hidden="true">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-                        <span class="window-title">XOAN — Local Triage Workspace</span>
-                        <span class="window-status">OFFLINE · IN-MEMORY</span>
-                    </div>
-
-                    <div class="window-body">
-                        <div id="controls" aria-label="XOAN controls">
-                            <button id="demo-btn" type="button" class="btn btn-primary">Load demo CSV</button>
-
-                            <div class="control-field control-file">
-                                <label class="control-label" for="csv-input">Or upload browser CSV</label>
-                                <input id="csv-input" type="file" accept=".csv,text/csv">
-                            </div>
-
-                            <div class="control-field control-breach">
-                                <label class="control-label" for="breach-input">Optional leaked password</label>
-                                <input id="breach-input" type="password" placeholder="Checked locally, wiped on run" autocomplete="off" spellcheck="false">
-                            </div>
-
-                            <button id="clear-btn" type="button" class="btn btn-ghost">Clear session</button>
-                        </div>
-
-                        <p id="status-msg" class="status-msg" aria-live="polite"></p>
-
-                        <section id="summary" hidden aria-label="Triage summary"></section>
-                        <section id="results" hidden aria-label="Rescue queue"></section>
-
-                        <div class="workspace-intro">
-                            <div class="workspace-intro-head">
-                                <h3>Waiting for input—start with one click above.</h3>
-                                <p>
-                                    Hit <strong>Load demo CSV</strong> to see how XOAN handles realistic messy exports before you touch your real passwords.
-                                </p>
-                            </div>
-                            <div class="sample-chips">
-                                <div class="sample-chip">
-                                    <span class="sample-tag">Expected Demo</span>
-                                    <code>11 raw → 10 unique → 8 flagged</code>
-                                </div>
-                                <div class="sample-chip">
-                                    <span class="sample-tag">Top Priority</span>
-                                    <code>northbank.co.in (Critical · 6 shared)</code>
-                                </div>
-                                <div class="sample-chip">
-                                    <span class="sample-tag">Try Hint Test</span>
-                                    <code>n9!Qp4#Lm7$vR2@x (flags #9)</code>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="window-footer">
-                        <span>Verify locally: turn off Wi-Fi or open DevTools → Network before running. Nothing leaves this tab.</span>
-                        <a href="https://github.com/SarahModi/XOAN/releases" target="_blank" rel="noopener noreferrer">Prefer the terminal? Grab CLI v1.0.0 →</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Under the Hood / Bento Grid -->
-        <section id="features" class="section section-tinted">
-            <div class="container">
-                <div class="section-head">
-                    <p class="section-kicker">Under the Hood</p>
-                    <h2>Small, strict, and easy to verify.</h2>
-                </div>
-
-                <div class="bento-grid">
-                    <article class="bento-card bento-wide">
-                        <p class="bento-tag">Privacy Architecture</p>
-                        <h3>Zero upload enforced by the browser itself.</h3>
-                        <p>
-                            Every script, stylesheet, and font loads strictly from this page. A hard Content Security Policy shuts down outbound network APIs, form submissions, and inline code execution—no analytics, no CDN fonts, no hidden pings.
-                        </p>
-                        <pre class="csp-snippet"><code>connect-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; form-action 'none';</code></pre>
-                    </article>
-
-                    <article class="bento-card">
-                        <p class="bento-tag">Parsing &amp; Clustering</p>
-                        <h3>Catches variations, not just copies.</h3>
-                        <p>
-                            A custom RFC-4180 state-machine parser keeps quoted commas, escaped <code>""</code>, UTF-8 BOMs, and Windows line endings intact—then strips trailing digits and punctuation to link reused stems across root domains like <code>.co.in</code> and <code>.co.uk</code>.
-                        </p>
-                    </article>
-
-                    <article class="bento-card">
-                        <p class="bento-tag">Triage &amp; Link Safety</p>
-                        <h3>Sorted by blast radius.</h3>
-                        <p>
-                            Critical domains rank ahead of low-stakes accounts, ordered by shared count. Fourteen major services map straight to security settings pages, while an <code>http:</code> / <code>https:</code> allowlist keeps malformed or <code>javascript:</code> CSV URLs inert plain text.
-                        </p>
-                    </article>
-
-                    <article class="bento-card bento-wide">
-                        <p class="bento-tag">Generation + Native CLI</p>
-                        <h3>Crypto-grade passwords—plus a C++17 companion.</h3>
-                        <p>
-                            Suggested passwords pull straight from <code>crypto.getRandomValues</code> with rejection sampling (no modulo bias) and a Fisher-Yates shuffle—20 characters for Critical, 18 for High/Low, or 3-word passphrases. Want terminal speed and explicit <code>SecureBuffer</code> memory wiping? Run the native <strong>v1.0.0 CLI</strong> (<code>xoan.exe</code>) on your machine.
-                        </p>
-                        <div class="bento-links">
-                            <a class="btn btn-secondary" href="https://github.com/SarahModi/XOAN/releases" target="_blank" rel="noopener noreferrer">Download CLI v1.0.0</a>
-                            <a class="btn btn-ghost" href="https://github.com/SarahModi/XOAN" target="_blank" rel="noopener noreferrer">Inspect source code →</a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ -->
-        <section id="faq" class="section">
-            <div class="container faq-wrap">
-                <div class="section-head">
-                    <p class="section-kicker">FAQ</p>
-                    <h2>Fair questions before you drop a CSV.</h2>
-                </div>
-
-                <div class="faq-list">
-                    <details class="faq-item">
-                        <summary>How do I know this isn't quietly uploading my passwords?</summary>
-                        <p>
-                            You don't have to take anyone's word for it. Load this page, turn off your Wi-Fi (or set DevTools → Network to <strong>Offline</strong>), and run XOAN—it works identically. You can also inspect the source on GitHub and check the page's <code>connect-src 'none'</code> CSP header.
-                        </p>
-                    </details>
-
-                    <details class="faq-item">
-                        <summary>Does XOAN save anything in my browser or cookies?</summary>
-                        <p>
-                            No. It never writes to <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code>, or cookies. Everything stays in one temporary JavaScript object that clears on refresh or when you hit <strong>Clear session</strong>. (Honest limit: JavaScript strings are garbage-collected rather than zero-wiped—for explicit memory wiping, use the native C++ CLI release.)
-                        </p>
-                    </details>
-
-                    <details class="faq-item">
-                        <summary>Which browser exports work—and what about messy passwords?</summary>
-                        <p>
-                            Standard CSV exports from Chrome, Edge, Brave, and Firefox work out of the box (including exports without a <code>name</code> column). Blank-password "never save" rows are skipped automatically, and quoted commas or escaped double quotes stay intact. Non-HTTP entries like <code>android://</code> display safely as plain text.
-                        </p>
-                    </details>
-
-                    <details class="faq-item">
-                        <summary>Does it cost anything or require an account?</summary>
-                        <p>
-                            No—free, MIT licensed, no sign-up, and no telemetry. Both XOAN Web and the Phase 1 C++17 CLI are open source on GitHub.
-                        </p>
-                    </details>
-
-                    <details class="faq-item">
-                        <summary>What are the honest limits right now?</summary>
-                        <p>
-                            XOAN doesn't log into sites to change passwords for you, doesn't sync across devices, and currently uses a compact Phase 1 passphrase wordlist. Also remember: browser-exported CSVs sit in plaintext on your disk until you delete them—clear your Downloads folder and Trash once you finish triaging.
-                        </p>
-                    </details>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container footer-grid">
-            <div class="footer-brand">
-                <span class="footer-wordmark">XOAN</span>
-                <p>Forget your passwords. Built by Sarah Modi and shipped New Year's Eve, Dec 31, 2026.</p>
-                <p class="footer-meta">MIT License · Local-first · Zero external requests</p>
-            </div>
-
-            <div class="footer-cols">
-                <div class="footer-col">
-                    <span class="footer-col-title">Page</span>
-                    <a href="#why">The story</a>
-                    <a href="#how">How it works</a>
-                    <a href="#workspace">Workspace</a>
-                    <a href="#features">Under the hood</a>
-                    <a href="#faq">FAQ</a>
-                </div>
-                <div class="footer-col">
-                    <span class="footer-col-title">Project</span>
-                    <a href="https://github.com/SarahModi/XOAN" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://github.com/SarahModi/XOAN/releases" target="_blank" rel="noopener noreferrer">Releases (CLI)</a>
-                    <a href="https://github.com/SarahModi/XOAN/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
-                    <a href="https://github.com/SarahModi/XOAN/security/advisories/new" target="_blank" rel="noopener noreferrer">Report a bug</a>
-                    <a href="https://www.linkedin.com/in/sarah-modi-cybersec" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                </div>
-            </div>
+        <p id="status-msg" class="status-msg" aria-live="polite"></p>
+        <section id="summary" hidden aria-label="Triage summary"></section>
+        <section id="results" hidden aria-label="Rescue queue"></section>
+        <div class="workspace-intro">
+          <h3>Waiting for input—start with one click above.</h3>
+          <p>Hit <strong>Load demo CSV</strong> to see how XOAN handles realistic messy exports before you touch your real passwords.</p>
+          <dl>
+            <div><dt>Expected demo</dt><dd>11 raw, 10 unique, 8 flagged</dd></div>
+            <div><dt>Top priority</dt><dd>northbank.co.in (Critical, 6 shared)</dd></div>
+            <div><dt>Try the hint test</dt><dd><code>n9!Qp4#Lm7$vR2@x</code> flags #9</dd></div>
+          </dl>
         </div>
-    </footer>
+      </div>
+      <div class="window-footer">
+        <span>Verify locally: turn off Wi-Fi or open DevTools, then Network, before running. Nothing leaves this tab.</span>
+        <a href="https://github.com/SarahModi/XOAN/releases" target="_blank" rel="noopener noreferrer">Prefer the terminal? Get CLI v1.0.0</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script type="module" src="js/app.js"></script>
+<section id="features" class="section">
+  <div class="container">
+    <h2>Small, strict, and easy to verify.</h2>
+    <div class="spec">
+      <article><h3>Zero upload, enforced by the browser</h3><div><p>Every script, stylesheet, and font loads strictly from this page. A hard Content Security Policy shuts down outbound network APIs, form submissions, and inline code execution—no analytics, no CDN fonts, no hidden pings.</p><pre><code>connect-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; form-action 'none';</code></pre></div></article>
+      <article><h3>Catches variations, not just copies</h3><div><p>A custom RFC-4180 state-machine parser keeps quoted commas, escaped <code>""</code>, UTF-8 BOMs, and Windows line endings intact—then strips trailing digits and punctuation to link reused stems across root domains like <code>.co.in</code> and <code>.co.uk</code>.</p></div></article>
+      <article><h3>Sorted by blast radius</h3><div><p>Critical domains rank ahead of low-stakes accounts, ordered by shared count. Fourteen major services map straight to security settings pages, while an <code>http:</code> / <code>https:</code> allowlist keeps malformed or <code>javascript:</code> CSV URLs inert plain text.</p></div></article>
+      <article><h3>Crypto-grade passwords, plus a C++17 companion</h3><div><p>Suggested passwords pull straight from <code>crypto.getRandomValues</code> with rejection sampling (no modulo bias) and a Fisher-Yates shuffle—20 characters for Critical, 18 for High/Low, or 3-word passphrases. Want terminal speed and explicit <code>SecureBuffer</code> memory wiping? Run the native <strong>v1.0.0 CLI</strong> (<code>xoan.exe</code>) on your machine.</p>
+        <div class="links"><a class="btn btn-secondary" href="https://github.com/SarahModi/XOAN/releases" target="_blank" rel="noopener noreferrer">Download CLI v1.0.0</a><a class="btn btn-ghost" href="https://github.com/SarahModi/XOAN" target="_blank" rel="noopener noreferrer">Inspect source code</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section">
+  <div class="container split">
+    <h2>Fair questions before you drop a CSV.</h2>
+    <div>
+      <details><summary>How do I know this isn't quietly uploading my passwords?</summary><p>You don't have to take anyone's word for it. Load this page, turn off your Wi-Fi (or set DevTools → Network to <strong>Offline</strong>), and run XOAN—it works identically. You can also inspect the source on GitHub and check the page's <code>connect-src 'none'</code> CSP.</p></details>
+      <details><summary>Does XOAN save anything in my browser or cookies?</summary><p>No. It never writes to <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code>, or cookies. Everything stays in one temporary JavaScript object that clears on refresh or when you hit <strong>Clear session</strong>. (Honest limit: JavaScript strings are garbage-collected rather than zero-wiped—for explicit memory wiping, use the native C++ CLI release.)</p></details>
+      <details><summary>Which browser exports work—and what about messy passwords?</summary><p>Standard CSV exports from Chrome, Edge, Brave, and Firefox work out of the box (including exports without a <code>name</code> column). Blank-password "never save" rows are skipped automatically, and quoted commas or escaped double quotes stay intact. Non-HTTP entries like <code>android://</code> display safely as plain text.</p></details>
+      <details><summary>Does it cost anything or require an account?</summary><p>No—free, MIT licensed, no sign-up, and no telemetry. Both XOAN Web and the Phase 1 C++17 CLI are open source on GitHub.</p></details>
+      <details><summary>What are the honest limits right now?</summary><p>XOAN doesn't log into sites to change passwords for you, doesn't sync across devices, and currently uses a compact Phase 1 passphrase wordlist. Also remember: browser-exported CSVs sit in plaintext on your disk until you delete them—clear your Downloads folder and Trash once you finish triaging.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><span class="nav-brand">XOAN</span><p>Forget your passwords. Built by Sarah Modi and shipped New Year's Eve, Dec 31, 2026.</p><p>MIT License. Local-first. Zero external requests.</p></div>
+    <div class="footer-links">
+      <a href="https://github.com/SarahModi/XOAN" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/SarahModi/XOAN/releases" target="_blank" rel="noopener noreferrer">Releases (CLI)</a>
+      <a href="https://github.com/SarahModi/XOAN/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+      <a href="https://github.com/SarahModi/XOAN/security/advisories/new" target="_blank" rel="noopener noreferrer">Report a bug</a>
+      <a href="https://www.linkedin.com/in/sarah-modi-cybersec" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
