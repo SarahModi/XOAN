@@ -74,9 +74,9 @@ inline ImpactTier classify_impact_tier(const CredentialEntry& entry) {
     static const std::vector<std::string_view> kCriticalDomains = {
         "google.com", "gmail.com", "outlook.com", "hotmail.com", "live.com",
         "yahoo.com", "icloud.com", "apple.com", "proton.me", "protonmail.com",
-        "zoho.com", "hdfcbank.com", "icicibank.com", "sbi.co.in", "axisbank.com",
-        "kotak.com", "zerodha.com", "groww.in", "upstox.com", "angelone.in",
-        "paytm.com", "phonepe.com", "paypal.com", "stripe.com"
+        "zoho.com", "zoho.in", "hdfcbank.com", "icicibank.com", "sbi.co.in",
+        "axisbank.com", "kotak.com", "zerodha.com", "groww.in", "upstox.com",
+        "angelone.in", "paytm.com", "phonepe.com", "paypal.com", "stripe.com"
     };
 
     for (std::string_view crit : kCriticalDomains) {
@@ -109,14 +109,38 @@ inline ImpactTier classify_impact_tier(const CredentialEntry& entry) {
     return ImpactTier::Low;
 }
 
-// Builds a direct password-change URL when supported, falling back to raw_url
+// Resolves the best available password-change or login URL without dead 404 links
 inline std::string build_action_url(const CredentialEntry& entry) {
     if (entry.root_domain.rfind("android:", 0) == 0 ||
         detail::is_ipv4_address(entry.root_domain) ||
         entry.root_domain == "unknown") {
         return entry.raw_url;
     }
-    return "https://" + entry.root_domain + "/.well-known/change-password";
+
+    static const std::unordered_map<std::string_view, std::string_view> kDirectResetUrls = {
+        {"google.com",    "https://myaccount.google.com/signinoptions/password"},
+        {"gmail.com",     "https://myaccount.google.com/signinoptions/password"},
+        {"zoho.com",      "https://accounts.zoho.com/home#security/security_pwd"},
+        {"zoho.in",       "https://accounts.zoho.in/home#security/security_pwd"},
+        {"github.com",    "https://github.com/settings/security"},
+        {"linkedin.com",  "https://www.linkedin.com/mypreferences/d/manage-by-type/security"},
+        {"microsoft.com", "https://account.live.com/password/Change"},
+        {"outlook.com",   "https://account.live.com/password/Change"},
+        {"apple.com",     "https://appleid.apple.com/account/manage"},
+        {"icloud.com",    "https://appleid.apple.com/account/manage"},
+        {"amazon.in",     "https://www.amazon.in/gp/css/account/info/view.html"},
+        {"amazon.com",    "https://www.amazon.com/gp/css/account/info/view.html"},
+        {"flipkart.com",  "https://www.flipkart.com/account"},
+        {"zerodha.com",   "https://console.zerodha.com/account/security"}
+    };
+
+    const auto it = kDirectResetUrls.find(entry.root_domain);
+    if (it != kDirectResetUrls.end()) {
+        return std::string(it->second);
+    }
+
+    // Fall back to the exact login URL saved by the browser instead of a guessed 404 path
+    return !entry.raw_url.empty() ? entry.raw_url : ("https://" + entry.root_domain);
 }
 
 // Collapses duplicate browser rows for the exact same (root_domain, username, password)
